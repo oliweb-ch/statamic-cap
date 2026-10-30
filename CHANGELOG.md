@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-10-30
+
+### Changed
+- **`cap_status` widget markup** aligned with the native Statamic CP widget
+  style (`rounded-xl ring shadow-ui-md`, dark mode, proper header with border,
+  Tailwind `size-*` utilities). Replaces the legacy `card p-4` structure used
+  in v1.15.0.
+
 ## [1.15.0] - 2026-10-30
 
 ### Added
