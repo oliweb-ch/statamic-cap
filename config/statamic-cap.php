@@ -72,4 +72,15 @@ return [
     |
     */
     'wasm_cdn_fallback' => (bool) env('CAP_WASM_CDN_FALLBACK', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Durée de rétention des alertes CP
+    |--------------------------------------------------------------------------
+    |
+    | Durée en heures pendant laquelle une alerte serveur Cap reste visible
+    | dans le CP (page Settings et widget dashboard).
+    |
+    */
+    'alert_cache_hours' => (int) env('CAP_ALERT_CACHE_HOURS', 24),
 ];

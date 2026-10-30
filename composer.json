@@ -13,7 +13,7 @@
     "require": {
         "php": "^8.2",
         "statamic/cms": "^5.0|^6.0",
-        "oliweb/laravel-cap": "^1.0"
+        "oliweb/laravel-cap": "^1.12.0"
     },
     "require-dev": {
         "orchestra/testbench": "^9.0|^10.0|^11.0",

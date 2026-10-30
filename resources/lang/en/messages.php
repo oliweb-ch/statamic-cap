@@ -38,4 +38,18 @@ return [
     'widget_verify_aria_label'    => "Click to verify you're a human",
     'widget_troubleshooting_label' => 'Troubleshoot',
     'widget_solved_label'         => "You're a human",
+
+    // CP alerts — settings page
+    'alert_unreachable_title'    => 'Cap server unreachable',
+    'alert_unreachable_body'     => 'The Cap server could not be reached: :message (endpoint: :endpoint)',
+    'alert_misconfigured_title'  => 'Cap server configuration error',
+    'alert_misconfigured_body'   => 'The Cap server returned HTTP :code (endpoint: :endpoint). Check your secret and site key.',
+    'alert_fail_open_warning'    => 'Fail-open is enabled — CAPTCHA protection is currently inactive.',
+
+    // CP widget
+    'widget_no_issues'           => 'No issues detected.',
+    'widget_unreachable_title'   => 'Cap server unreachable',
+    'widget_misconfigured_title' => 'Configuration error',
+    'widget_fail_open_active'    => 'Fail-open enabled — CAPTCHA protection inactive.',
+    'widget_settings_link'       => 'Open settings',
 ];

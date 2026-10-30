@@ -38,4 +38,18 @@ return [
     'widget_verify_aria_label'    => 'Klicken Sie, um zu beweisen, dass Sie ein Mensch sind',
     'widget_troubleshooting_label' => 'Fehlerbehebung',
     'widget_solved_label'         => 'Sie sind ein Mensch',
+
+    // CP alerts — Einstellungsseite
+    'alert_unreachable_title'    => 'Cap-Server nicht erreichbar',
+    'alert_unreachable_body'     => 'Der Cap-Server konnte nicht erreicht werden: :message (Endpunkt: :endpoint)',
+    'alert_misconfigured_title'  => 'Cap-Konfigurationsfehler',
+    'alert_misconfigured_body'   => 'Der Cap-Server hat HTTP :code zurückgegeben (Endpunkt: :endpoint). Überprüfen Sie Secret und Site-Key.',
+    'alert_fail_open_warning'    => 'Fail-open ist aktiviert — der CAPTCHA-Schutz ist derzeit inaktiv.',
+
+    // CP widget
+    'widget_no_issues'           => 'Keine Probleme erkannt.',
+    'widget_unreachable_title'   => 'Cap-Server nicht erreichbar',
+    'widget_misconfigured_title' => 'Konfigurationsfehler',
+    'widget_fail_open_active'    => 'Fail-open aktiviert — CAPTCHA-Schutz inaktiv.',
+    'widget_settings_link'       => 'Einstellungen öffnen',
 ];

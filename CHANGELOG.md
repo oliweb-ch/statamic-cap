@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-10-30
+
+### Added
+- **CP alert banner** on the Cap CAPTCHA settings page: displays a warning when
+  the Cap server has been unreachable (orange) or misconfigured (red) since the
+  last form submission attempt. The banner also mentions whether fail-open is
+  active (i.e. CAPTCHA protection bypassed).
+- **`cap_status` dashboard widget**: shows the current Cap server status in the
+  Statamic dashboard. Displays "No issues detected" when healthy, or the last
+  error details with a link to the settings page.
+- **Nav badge**: the "Cap CAPTCHA" Tools nav item shows a `!` badge when an
+  alert is active in cache.
+- **`StoreCpAlert` listener**: listens to `LaravelCap\Events\CapServerUnreachable`
+  and `LaravelCap\Events\CapMisconfigured` (introduced in `oliweb/laravel-cap`
+  v1.12.0) and stores the last status in cache for CP display. Auto-discovered
+  by Statamic's `AddonServiceProvider` — no explicit `$listen` entry required.
+- `statamic-cap.alert_cache_hours` config key (`CAP_ALERT_CACHE_HOURS`, default
+  `24`): controls how long a CP alert remains visible after the last detected
+  failure.
+
+### Changed
+- Minimum `oliweb/laravel-cap` requirement raised from `^1.0` to `^1.12.0` to
+  support the `CapServerUnreachable` and `CapMisconfigured` alert events.
+
 ## [1.14.0] - 2026-09-24
 
 ### Added

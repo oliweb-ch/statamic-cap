@@ -13,6 +13,7 @@ class SettingsController
     {
         return view('statamic-cap::settings', [
             'settings' => config('statamic-cap', []),
+            'alert'    => \Illuminate\Support\Facades\Cache::get('statamic_cap_server_status'),
         ]);
     }
 

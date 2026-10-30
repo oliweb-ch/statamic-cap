@@ -60,6 +60,9 @@ CAP_FAIL_OPEN=false
 CAP_HIDE_ATTRIBUTION=false
 CAP_WASM_CDN_FALLBACK=false
 
+# CP alert retention (hours, default 24)
+CAP_ALERT_CACHE_HOURS=24
+
 # Secret — via .env or config/cap.php only (never from the CP panel)
 CAP_SECRET=your-secret-key
 ```
@@ -247,6 +250,49 @@ Content-Security-Policy:
 Token verification is automatic: the addon listens to Statamic's `FormSubmitted` event and rejects the submission if the token is invalid or missing. No additional configuration required.
 
 On failure, a validation error is returned with the message `statamic-cap::messages.validation_failed`.
+
+### CP alerts & monitoring
+
+When a form submission triggers a Cap error (server unreachable or misconfiguration), the addon stores the last known status in cache and surfaces it in the Statamic CP without any additional configuration.
+
+#### How it works
+
+The `StoreCpAlert` listener subscribes to the `CapServerUnreachable` and `CapMisconfigured` events fired by `oliweb/laravel-cap` (≥ 1.12.0). On each error, it writes the status to the cache under the key `statamic_cap_server_status` and retains it for `alert_cache_hours` hours (default: 24 h). The cache entry is overwritten on each new error — no history is kept.
+
+#### Settings page banner
+
+The **Tools > Cap CAPTCHA** settings page displays an alert banner at the top whenever an error is cached:
+
+- **Orange** — Cap server unreachable (network error or HTTP 5xx).
+- **Red** — Cap server misconfiguration (HTTP 4xx: wrong secret, invalid site key, …).
+
+The banner shows the error message, the affected endpoint, the timestamp, and — when fail-open is active — a prominent warning that CAPTCHA protection is currently bypassed.
+
+#### Dashboard widget
+
+The `cap_status` widget can be added to the Statamic dashboard (**Statamic > Dashboard > Customize**):
+
+```yaml
+# config/statamic/cp.php — widgets section
+widgets:
+  - cap_status
+```
+
+It shows "No issues detected" when the cache is empty, or the last error details with a link to the settings page.
+
+#### Nav badge
+
+The **Cap CAPTCHA** entry under **Tools** shows a `!` badge in the CP navigation whenever an alert is active in cache. The badge disappears automatically once the cache entry expires (`alert_cache_hours`).
+
+#### Configuration
+
+| Key | Env | Default | Description |
+|-----|-----|---------|-------------|
+| `alert_cache_hours` | `CAP_ALERT_CACHE_HOURS` | `24` | Hours to retain a CP alert after the last detected failure |
+
+A healthy form submission does **not** clear the cache entry automatically — the alert stays visible for the configured duration, regardless of subsequent successes. This is intentional: it ensures the CP operator is informed of intermittent failures even if the Cap server later recovers.
+
+> **Note:** the `StoreCpAlert` listener never stores the Cap secret. The cache entry contains only the endpoint URL, the error message, the HTTP status code (for misconfigured events), and the fail-open flag.
 
 ### Disabling Cap on a specific form
 

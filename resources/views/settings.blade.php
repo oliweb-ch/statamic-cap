@@ -12,6 +12,31 @@
         </div>
     @endif
 
+    @if ($alert ?? null)
+        <div class="card p-4 mb-6 {{ $alert['type'] === 'unreachable' ? 'bg-orange-50 text-orange-800' : 'bg-red-50 text-red-800' }} rounded">
+            <p class="font-semibold mb-1">
+                @if ($alert['type'] === 'unreachable')
+                    &#9888; {{ __('statamic-cap::messages.alert_unreachable_title') }}
+                @else
+                    &#10005; {{ __('statamic-cap::messages.alert_misconfigured_title') }}
+                @endif
+            </p>
+            <p class="text-sm mt-1">
+                @if ($alert['type'] === 'unreachable')
+                    {{ __('statamic-cap::messages.alert_unreachable_body', ['message' => $alert['message'], 'endpoint' => $alert['endpoint']]) }}
+                @else
+                    {{ __('statamic-cap::messages.alert_misconfigured_body', ['code' => $alert['status_code'], 'endpoint' => $alert['endpoint']]) }}
+                @endif
+            </p>
+            @if (($alert['fail_open'] ?? false) && $alert['type'] === 'unreachable')
+                <p class="text-sm font-semibold mt-2">
+                    {{ __('statamic-cap::messages.alert_fail_open_warning') }}
+                </p>
+            @endif
+            <p class="text-xs opacity-60 mt-2">{{ $alert['at'] }}</p>
+        </div>
+    @endif
+
     @if ($errors->any())
         <div class="card p-4 mb-6 bg-red-100 text-red-800 rounded">
             <ul class="list-disc list-inside">

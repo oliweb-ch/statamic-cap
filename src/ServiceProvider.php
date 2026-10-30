@@ -14,6 +14,7 @@ use StatamicCap\Http\Controllers\AssetController;
 use StatamicCap\Http\Controllers\SettingsController;
 use StatamicCap\Listeners\ValidateCapToken;
 use StatamicCap\Tags\Cap;
+use StatamicCap\Widgets\CapStatusWidget;
 
 class ServiceProvider extends AddonServiceProvider
 {
@@ -23,6 +24,10 @@ class ServiceProvider extends AddonServiceProvider
 
     protected $commands = [
         PublishWasm::class,
+    ];
+
+    protected $widgets = [
+        CapStatusWidget::class,
     ];
 
     protected $listen = [
@@ -114,10 +119,16 @@ class ServiceProvider extends AddonServiceProvider
     private function bootCpNav(): void
     {
         Nav::extend(function ($nav) {
-            $nav->create('Cap CAPTCHA')
+            $alert = \Illuminate\Support\Facades\Cache::get('statamic_cap_server_status');
+
+            $item = $nav->create('Cap CAPTCHA')
                 ->section('Tools')
                 ->url(cp_route('statamic-cap.settings'))
                 ->icon('settings-sliders');
+
+            if ($alert) {
+                $item->badge('!');
+            }
         });
     }
 }
