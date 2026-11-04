@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.3] - 2026-11-04
+
+### Fixed
+- **Settings page inputs**: aligned CSS classes and HTML structure with the
+  native Statamic 6 CP field rendering — corrected `$fieldClass`
+  (`md:gap-x-5!`), `$labelClass` (added `[&_button]:font-medium` and
+  `relative`), `$descClass` (`st-text-trim-start` replacing `mt-1`), and
+  `$inputClass` (`dark:with-contrast:border-gray-500`); each text/url/number
+  input is now wrapped in the native `data-ui-input-group` → `data-ui-input`
+  structure; timeout width constraint moved from the input (`w-24` ineffective
+  with `w-full`) to `max-w-24` on the outer wrapper.
+
 ## [1.17.2] - 2026-11-04
 
 ### Fixed
