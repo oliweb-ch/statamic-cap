@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-11-04
+
+### Fixed
+- **500 error on CP access with Statamic 6**: `NavItem::badge()` was removed in
+  Statamic 6. The call in `bootCpNav()` crashed on every CP page load.
+
+### Removed
+- **Nav badge indicator**: the `!` badge on the "Cap CAPTCHA" Tools nav item is
+  no longer shown, as `NavItem::badge()` no longer exists in Statamic 6. The
+  alert banner on the settings page and the dashboard widget remain unaffected.
+
+### Changed
+- **Settings page redesign**: aligned with the native Statamic CP style.
+  Cards now use `rounded-xl ring shadow-ui-md`, full dark mode support, save
+  button in the page header, coloured `ring` alert banners, and fields grouped
+  into two distinct sections (server config / options).
+
 ## [1.16.0] - 2026-10-30
 
 ### Changed
