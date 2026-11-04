@@ -119,16 +119,10 @@ class ServiceProvider extends AddonServiceProvider
     private function bootCpNav(): void
     {
         Nav::extend(function ($nav) {
-            $alert = \Illuminate\Support\Facades\Cache::get('statamic_cap_server_status');
-
-            $item = $nav->create('Cap CAPTCHA')
+            $nav->create('Cap CAPTCHA')
                 ->section('Tools')
                 ->url(cp_route('statamic-cap.settings'))
                 ->icon('settings-sliders');
-
-            if ($alert) {
-                $item->badge('!');
-            }
         });
     }
 }
