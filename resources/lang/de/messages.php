@@ -6,6 +6,9 @@ return [
     'form_failed'            => 'Die Cap-Verifizierung ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
     'settings_saved'         => 'Cap-Einstellungen gespeichert.',
 
+    'section_server'         => 'Server',
+    'section_options'        => 'Optionen',
+
     'field_endpoint'         => 'Cap-Endpunkt-URL',
     'field_endpoint_hint'    => 'Vollständige URL Ihrer selbst gehosteten Cap-Instanz, einschließlich des Site-Keys. Beispiel: https://cap.example.com/ihr-site-key/',
     'field_secret'           => 'Geheimer Schlüssel',

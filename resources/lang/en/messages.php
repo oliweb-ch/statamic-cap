@@ -6,6 +6,9 @@ return [
     'form_failed'          => 'Cap verification failed. Please try again.',
     'settings_saved'       => 'Cap settings saved.',
 
+    'section_server'       => 'Server',
+    'section_options'      => 'Options',
+
     'field_endpoint'       => 'Cap Endpoint URL',
     'field_endpoint_hint'  => 'Full URL of your self-hosted Cap instance, including the site key. Example: https://cap.example.com/your-site-key/',
     'field_secret'         => 'Secret Key',

@@ -6,6 +6,9 @@ return [
     'form_failed'          => 'La vérification Cap a échoué. Veuillez réessayer.',
     'settings_saved'       => 'Réglages Cap enregistrés.',
 
+    'section_server'       => 'Serveur',
+    'section_options'      => 'Options',
+
     'field_endpoint'       => 'URL de l\'instance Cap',
     'field_endpoint_hint'  => 'URL complète de votre instance Cap auto-hébergée, incluant le site-key. Exemple : https://cap.example.com/votre-site-key/',
     'field_secret'         => 'Clé secrète',

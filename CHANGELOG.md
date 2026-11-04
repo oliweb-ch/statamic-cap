@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.2] - 2026-11-04
+
+### Fixed
+- **Settings page layout**: aligned remaining details with the native Statamic 6
+  CP structure — `h1` classes (`text-[25px] st-text-legibility font-medium`),
+  panel wrapper (`bg-gray-150 rounded-2xl` with `data-ui-panel-header`), dark
+  mode ring (`dark:ring-x-0 dark:ring-b-0`), and field padding (`px-4 sm:px-4.5 py-5`).
+
+### Added
+- `section_server` and `section_options` translation keys (en, fr, de) for
+  the settings page panel headings.
+
 ## [1.17.1] - 2026-11-04
 
 ### Fixed
