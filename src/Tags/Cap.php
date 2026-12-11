@@ -180,6 +180,7 @@ class Cap extends Tags
             $encoded = json_encode($nonce, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
             $assignments[] = 'window.CAP_CSP_NONCE=' . $encoded;
             $assignments[] = 'window.CAP_CSS_NONCE=' . $encoded;
+            $assignments[] = 'window.CAP_SCRIPT_NONCE=' . $encoded;
         }
 
         // Le widget lit nativement window.CAP_CUSTOM_WASM_URL et window.CAP_CUSTOM_HASHWX_URL.

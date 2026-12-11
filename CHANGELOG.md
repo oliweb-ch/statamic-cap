@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.4] - 2026-12-11
+
+### Changed
+- **Compatibilité widget@0.1.66** : `{{ cap:scripts nonce="…" }}` expose désormais
+  `window.CAP_SCRIPT_NONCE` en plus de `window.CAP_CSP_NONCE` et
+  `window.CAP_CSS_NONCE` — le widget l'utilise pour afficher le nom de variable
+  dans son message d'erreur CSP.
+- **Dépendance** : `oliweb/laravel-cap` ^1.12.0 → mettre à jour vers 1.20.0
+  (`composer update oliweb/laravel-cap`) pour récupérer le widget@0.1.66,
+  la CSP iframe allégée (retrait `unsafe-eval`) et `Cap::verifyDetailed()`.
+
 ## [1.17.3] - 2026-11-04
 
 ### Fixed
