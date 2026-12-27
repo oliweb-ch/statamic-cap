@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-27
+
 ### Changed
 - **Instrumentation is now isolated in direct mode** (`{{ cap:scripts }}`), controlled by `cap.isolate` (env `CAP_ISOLATE`, default `true`). The Cap server script can no longer access your pages.
 - Requires `oliweb/laravel-cap` ^1.23.0, which also applies `cap.isolate` to `{{ cap:frame }}`.
