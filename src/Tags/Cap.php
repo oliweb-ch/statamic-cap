@@ -49,6 +49,7 @@ class Cap extends Tags
      *
      * Injects:
      *   - window.CAP_CSP_NONCE / window.CAP_CSS_NONCE  (when nonce provided)
+     *   - window.CAP_ISOLATE                            (config cap.isolate, true par défaut)
      *   - window.CAP_CUSTOM_WASM_URL                    (always — route vers /vendor/statamic-cap/cap_wasm_bg.wasm)
      *   - <script type="module"> for cap-widget.js
      */
@@ -182,6 +183,9 @@ class Cap extends Tags
             $assignments[] = 'window.CAP_CSS_NONCE=' . $encoded;
             $assignments[] = 'window.CAP_SCRIPT_NONCE=' . $encoded;
         }
+
+        // Isole l'instrumentation envoyée par le serveur Cap (iframe sans accès à la page).
+        $assignments[] = 'window.CAP_ISOLATE=' . json_encode((bool) config('cap.isolate', true));
 
         // Le widget lit nativement window.CAP_CUSTOM_WASM_URL et window.CAP_CUSTOM_HASHWX_URL.
         // On pointe toujours vers nos routes — elles servent le WASM local si présent,
