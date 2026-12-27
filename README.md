@@ -57,6 +57,7 @@ CAP_ENDPOINT=https://cap.example.com/your-site-key/
 CAP_TOKEN_FIELD=cap-token
 CAP_TIMEOUT=5
 CAP_FAIL_OPEN=false
+CAP_ISOLATE=true
 CAP_HIDE_ATTRIBUTION=false
 CAP_WASM_CDN_FALLBACK=false
 
@@ -205,7 +206,7 @@ Each instance gets its own namespaced trigger function:
 | `{{ cap:frame }}` | `cap-frame` / `cap-frame-token` | `window.capSolve()` |
 | `{{ cap:frame id="login-cap" }}` | `login-cap` / `login-cap-token` | `window['capSolve_login-cap']()` |
 
-**`/cap-frame` route** is registered automatically by `oliweb/laravel-cap`. Its `Content-Security-Policy` includes `'unsafe-eval'`, `'wasm-unsafe-eval'`, `blob:`, and `img-src data:` — everything Cap needs — while `frame-ancestors 'self'` prevents embedding from external origins.
+**`/cap-frame` route** is registered automatically by `oliweb/laravel-cap`. Its `Content-Security-Policy` includes `'unsafe-inline'`, `'wasm-unsafe-eval'`, `blob:`, and `img-src data:` — everything Cap needs — while `frame-ancestors 'self'` prevents embedding from external origins.
 
 > **Instrumentation and strict CSP**
 >
@@ -317,6 +318,18 @@ When `cap_disabled: true` is present, the listener exits immediately without mak
 
 ---
 
+## Instrumentation isolation
+
+By default the instrumentation script sent by your Cap server runs in a sandboxed iframe that cannot access your page, both with `{{ cap:scripts }}` and `{{ cap:frame }}`.
+
+An isolated script cannot satisfy Cap's blocking checks. If your site key enables *Block automated browsers*, *Block automated input*, *Behavior check: Block* or blocks AI agents, verification fails with HTTP 403 `instr_isolated`. Either set those options to Off or Report, or disable isolation:
+
+```env
+CAP_ISOLATE=false
+```
+
+**The Cap server script then has access to your application's origin**, including login pages: only do this if you fully trust that server.
+
 ## Local WASM (strict CSP)
 
 By default, `{{ cap:scripts }}` injects `window.CAP_CUSTOM_WASM_URL` pointing to the `/vendor/statamic-cap/cap_wasm_bg.wasm` route. As of v1.8.0, this route returns a **503** if the local WASM has not been published — CDN fallback is opt-in and disabled by default (see the Breaking change note above).
@@ -337,6 +350,12 @@ The command downloads and saves:
 `{{ cap:scripts }}` automatically injects both `window.CAP_CUSTOM_WASM_URL` and `window.CAP_CUSTOM_HASHWX_URL` pointing to the corresponding local routes. The CSP can then be limited to `connect-src 'self'` without whitelisting jsDelivr.
 
 ### Upgrading
+
+`{{ cap:frame }}` loads the widget from `public/vendor/cap/`. Republish it after every update of `oliweb/laravel-cap`:
+
+```bash
+php artisan vendor:publish --tag=cap-assets --force
+```
 
 After `composer update oliweb/laravel-cap`, re-run the command to refresh both WASM files to the versions bundled with the updated package:
 

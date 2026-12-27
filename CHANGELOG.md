@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-27
+
+### Changed
+- **Instrumentation is now isolated in direct mode** (`{{ cap:scripts }}`), controlled by `cap.isolate` (env `CAP_ISOLATE`, default `true`). The Cap server script can no longer access your pages.
+- Requires `oliweb/laravel-cap` ^1.23.0, which also applies `cap.isolate` to `{{ cap:frame }}`.
+
+### Upgrade notes
+- **Possibly breaking:** if your Cap site key enables *Block automated browsers*, *Block automated input*, *Behavior check: Block* or blocks AI agents, direct-mode forms will now be rejected with `instr_isolated`. Set those options to Off or Report, or set `CAP_ISOLATE=false` to restore the previous behaviour.
+- `{{ cap:frame }}` users: republish the widget after updating with `php artisan vendor:publish --tag=cap-assets --force`.
+
 ## [1.17.4] - 2026-12-11
 
 ### Changed
